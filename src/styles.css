@@ -19,6 +19,8 @@
  */
 
 @theme inline {
+  --font-sans: "Inter", sans-serif;
+  --font-display: "Geist", sans-serif;
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -45,6 +47,11 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
+  --color-surface: var(--surface);
+  --color-primary-hover: var(--primary-hover);
+  --color-danger: var(--danger);
+  --color-success: var(--success);
+  --shadow-aura: 0 18px 55px color-mix(in oklab, var(--primary) 25%, transparent);
   --color-ring-offset-background: var(--background);
   --color-chart-1: var(--chart-1);
   --color-chart-2: var(--chart-2);
@@ -62,26 +69,30 @@
 }
 
 :root {
-  --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.129 0.042 264.695);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.129 0.042 264.695);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.129 0.042 264.695);
-  --primary: oklch(0.208 0.042 265.755);
-  --primary-foreground: oklch(0.984 0.003 247.858);
-  --secondary: oklch(0.968 0.007 247.896);
-  --secondary-foreground: oklch(0.208 0.042 265.755);
-  --muted: oklch(0.968 0.007 247.896);
-  --muted-foreground: oklch(0.554 0.046 257.417);
-  --accent: oklch(0.968 0.007 247.896);
-  --accent-foreground: oklch(0.208 0.042 265.755);
-  --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(0.929 0.013 255.508);
-  --input: oklch(0.929 0.013 255.508);
-  --ring: oklch(0.704 0.04 256.788);
+  --radius: 0.75rem;
+  --background: oklch(0.145 0.008 285);
+  --foreground: oklch(0.985 0.002 250);
+  --card: oklch(0.205 0.011 285);
+  --card-foreground: oklch(0.985 0.002 250);
+  --popover: oklch(0.205 0.011 285);
+  --popover-foreground: oklch(0.985 0.002 250);
+  --primary: oklch(0.63 0.20 275);
+  --primary-hover: oklch(0.69 0.18 275);
+  --primary-foreground: oklch(0.99 0.004 275);
+  --secondary: oklch(0.27 0.02 278);
+  --secondary-foreground: oklch(0.985 0.002 250);
+  --muted: oklch(0.25 0.012 285);
+  --muted-foreground: oklch(0.71 0.018 275);
+  --accent: oklch(0.29 0.05 275);
+  --accent-foreground: oklch(0.95 0.02 275);
+  --destructive: oklch(0.63 0.22 25);
+  --destructive-foreground: oklch(0.985 0.002 250);
+  --danger: oklch(0.67 0.22 25);
+  --success: oklch(0.73 0.17 155);
+  --surface: oklch(0.175 0.009 285);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 14%);
+  --ring: oklch(0.63 0.20 275);
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
@@ -140,5 +151,38 @@
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
+    font-family: var(--font-sans);
+    letter-spacing: 0;
+    scroll-behavior: smooth;
   }
+
+  html { scroll-behavior: smooth; }
+  ::selection { background: color-mix(in oklab, var(--primary) 35%, transparent); }
 }
+
+@utility container {
+  width: 100%;
+  max-width: 80rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+  @media (min-width: 64rem) { padding-inline: 2rem; }
+}
+
+@utility section { padding-block: 6rem; scroll-margin-top: 4.5rem; }
+@utility solution-card { min-height: 31rem; border-radius: 1.5rem; padding: 2rem; display: flex; flex-direction: column; justify-content: space-between; }
+@utility logo-ring { width: 1.75rem; height: 1.75rem; flex-shrink: 0; border: 0.34rem solid var(--primary); border-radius: 999px; box-shadow: var(--shadow-aura); }
+@utility product-halo { position: absolute; inset: 12%; z-index: 0; border-radius: 999px; background: color-mix(in oklab, var(--primary) 22%, transparent); filter: blur(90px); }
+@utility wireless-stage { position: relative; min-height: 14rem; overflow: hidden; border: 1px solid var(--border); border-radius: 1rem; background: var(--card); display: flex; align-items: center; justify-content: space-around; padding: 2rem; }
+@utility ring-mini { width: 4.5rem; height: 4.5rem; z-index: 2; border: 0.75rem solid var(--muted-foreground); border-radius: 999px; box-shadow: inset 0 0 0 2px var(--background); }
+@utility receiver { width: 4.5rem; height: 4.5rem; z-index: 2; display: grid; place-items: center; border: 1px solid var(--border); border-radius: 0.75rem; color: var(--primary); background: var(--background); }
+@utility signal { position: absolute; left: 34%; top: 50%; width: 5rem; height: 5rem; border: 1px solid color-mix(in oklab, var(--primary) 60%, transparent); border-radius: 999px; transform: translate(-50%,-50%); animation: signal 2.4s ease-out infinite; }
+@utility signal-2 { animation-delay: 1.2s; }
+@utility map-grid { background-image: linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px); background-size: 28px 28px; }
+@utility cta-panel { border-radius: 2rem; color: var(--primary-foreground); background: linear-gradient(145deg,var(--primary),oklch(0.46 0.17 278)); box-shadow: var(--shadow-aura); }
+
+@keyframes signal { 0% { opacity: .8; transform: translate(-50%,-50%) scale(.25); } 100% { opacity: 0; transform: translate(-50%,-50%) scale(2.2); } }
+@keyframes enter { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+@utility animate-enter { animation: enter .75s cubic-bezier(.2,.8,.2,1) both; }
+
+@media (min-width: 640px) { .solution-card { padding: 3rem; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } }
