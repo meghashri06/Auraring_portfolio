@@ -10,7 +10,9 @@ import type { LucideIcon } from "lucide-react";
 import ringHero from "@/assets/aura-ring-hero.jpg";
 import attendanceImage from "@/assets/campus-attendance.jpg";
 import safetyImage from "@/assets/campus-safety.jpg";
-import teamImage from "@/assets/aura-team.jpg";
+import meghashriPortrait from "@/assets/meghashri-chandrasekaran.jpeg.asset.json";
+import poornimaPortrait from "@/assets/poornima-s.jpeg.asset.json";
+import nishikaPortrait from "@/assets/nishika-m.jpeg.asset.json";
 import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/")({
@@ -152,7 +154,11 @@ function Index() {
     </div></section>
 
     <section id="team" className="section bg-surface"><div className="container"><SectionHeader eyebrow="13 · Team" title="Meet the Team" text="Three roles working together to move Aura Ring AI from concept to a validated campus solution." />
-      <div className="grid gap-6 md:grid-cols-3">{[["Meghashri Chandrasekaran","Founder & Product Lead","object-left"],["Poornima S","Business Support","object-center"],["Nishika M","Public Relations (PR)","object-right"]].map(([name,role,pos]) => <article key={name} className="group"><div className="overflow-hidden rounded-2xl border border-border bg-card"><img src={teamImage} width={1408} height={912} loading="lazy" alt={`${name}, ${role}`} className={`aspect-[4/5] w-full object-cover transition duration-500 group-hover:scale-[1.025] ${pos}`} /></div><h3 className="mt-5 text-xl font-bold">{name}</h3><p className="mt-1 text-sm font-medium text-primary">{role}</p></article>)}</div>
+      <div className="grid gap-6 md:grid-cols-3">{[
+        ["Meghashri Chandrasekaran", "Founder & Product Lead", meghashriPortrait.url],
+        ["Poornima S", "Business Support", poornimaPortrait.url],
+        ["Nishika M", "Public Relations (PR)", nishikaPortrait.url],
+      ].map(([name,role,image]) => <article key={name} className="group"><div className="overflow-hidden rounded-2xl border border-border bg-card"><img src={image} width={768} height={1152} loading="lazy" alt={`${name}, ${role}`} className="aspect-[4/5] w-full object-cover object-top transition duration-500 group-hover:scale-[1.025]" /></div><h3 className="mt-5 text-xl font-bold">{name}</h3><p className="mt-1 text-sm font-medium text-primary">{role}</p></article>)}</div>
     </div></section>
 
     <section id="vision" className="section"><div className="container"><SectionHeader eyebrow="14 · Future Vision" title="The Future of Smarter Campus Safety" />
