@@ -10,7 +10,7 @@ import type { LucideIcon } from "lucide-react";
 import ringHero from "@/assets/aura-ring-hero.jpg";
 import attendanceImage from "@/assets/campus-attendance.jpg";
 import safetyImage from "@/assets/campus-safety.jpg";
-import demoPoster from "@/assets/aura-ring-demo-poster.jpg";
+
 import meghashriPortrait from "@/assets/meghashri-chandrasekaran.jpeg";
 import poornimaPortrait from "@/assets/poornima-s.jpeg";
 import nishikaPortrait from "@/assets/nishika-m.jpeg";
