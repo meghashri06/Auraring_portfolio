@@ -14,6 +14,22 @@ This is the **showcase website** I built to present AURA Ring, a smart ring idea
 
 ![Website home](readme-assets/aura-ring-ai2-portfolio.jpg)
 
+**The problem**
+
+![The problem](readme-assets/aura-problem.jpg)
+
+**The solution**
+
+![The solution](readme-assets/aura-solution.jpg)
+
+**How it works**
+
+![How it works](readme-assets/aura-how-it-works.jpg)
+
+**Business model**
+
+![Business model](readme-assets/aura-business.jpg)
+
 ## 💍 What AURA Ring is
 ```mermaid
 flowchart LR
